@@ -1,5 +1,5 @@
 CC=gcc
-CLFAGS=-Wall -Wextra -Werror -g
+CFLAGS=-Wall -Wextra -Werror -g
 
 SRC_DIR=src
 OBJS_DIR=obj
