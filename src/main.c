@@ -18,7 +18,7 @@
 
 #define SENDFILE_CHUNK (1 << 20)   // 1 MiB (2^20) per call
 
-int pase_port(const char *str);
+int parse_port(const char *str);
 
 int open_static_file(int root_fd, const char *path);
 
@@ -45,7 +45,7 @@ int main(int argc, char*argv[]) {
     return 1;
   }
 
-  port = pase_port(argv[1]);
+  port = parse_port(argv[1]);
   if (port < 0) {
     fprintf(stderr, "the provided port number is not valid: %s\n", argv[1]);
     return 1;
@@ -135,7 +135,7 @@ int main(int argc, char*argv[]) {
   return 0;
 }
 
-int pase_port(const char *str) {
+int parse_port(const char *str) {
   char *end;
   errno = 0;
   long n = strtol(str, &end, 10);
