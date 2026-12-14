@@ -18,7 +18,7 @@ $(OBJS_DIR):
 	mkdir -p $(OBJS_DIR)
 
 clean:
-	rm -f $(DIST_DIR)/mt $(OBJS)
+	rm -f $(DIST_DIR)/mhttp $(OBJS)
 
 .PHONY: clean
 
