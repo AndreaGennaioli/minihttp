@@ -34,7 +34,7 @@ int main(int argc, char*argv[]) {
   struct sockaddr_in serveraddr = {
     .sin_family = AF_INET,
     .sin_port = 0,
-    .sin_addr = INADDR_ANY
+    .sin_addr = { .s_addr = INADDR_ANY }
   };
   struct sockaddr_in clientaddr = {0};
   socklen_t clientaddr_len = sizeof(clientaddr);
