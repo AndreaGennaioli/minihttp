@@ -12,6 +12,8 @@ Requirements: Linux x86-64, gcc, make.
 make
 # usage: mhttp PORT
 ./mhttp 5000
+# get index.html using CR+LF
+printf 'GET /index.html\r\n' | nc 127.1 5000
 # clean
 make clean
 ```
