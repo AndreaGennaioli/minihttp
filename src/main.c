@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <netinet/in.h>
 #include <sys/types.h>
+#include <sys/stat.h>
 #include <sys/socket.h>
 #include <sys/sendfile.h>
 #include <sys/syscall.h>
@@ -147,10 +148,15 @@ int parse_port(const char *str) {
 
 int open_static_file(int root_fd, const char *path) {
   struct open_how oh = {0};
-  oh.flags = O_RDONLY | OPENAT2_REGULAR;
+  oh.flags = O_RDONLY;
+  struct stat sb;
   oh.resolve = RESOLVE_IN_ROOT | RESOLVE_NO_MAGICLINKS;
   int fd = syscall(SYS_openat2, root_fd, path, &oh, sizeof(struct open_how));
   if (fd < 0) {
+    return -1;
+  }
+  if(fstat(fd, &sb) == -1 || S_ISREG(sb.st_mode) == 0) {
+    close(fd);
     return -1;
   }
   return fd;
