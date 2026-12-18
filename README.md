@@ -6,7 +6,7 @@ Currently the focus of this project is to create an HTTP server which is complia
 
 ## Build and run
 
-Requirements: Linux 7.2 x86-64, gcc, make.
+Requirements: Linux x86-64, gcc, make.
 
 ```bash
 make
